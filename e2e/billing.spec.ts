@@ -92,6 +92,42 @@ test.describe('Tính tiền điện & nước', () => {
     await expect(page.getByText('(200 - 100) × 5000 = 500.000 ₫', { exact: false })).toBeVisible()
   })
 
+  for (const { meter, rate } of [
+    { meter: 'electricity', rate: ELEC_RATE },
+    { meter: 'water', rate: WATER_RATE },
+  ]) {
+    test(`${meter}: cập nhật ngay khi đang nhập, không cần rời ô`, async ({ page }) => {
+      await page.locator(`#${meter}-old`).fill('100')
+      const reading = page.locator(`#${meter}-new`)
+      await reading.focus()
+      await reading.evaluate((input: HTMLInputElement) => {
+        input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
+        input.value = '120'
+        input.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true, data: '120' }))
+      })
+
+      const formula = page.getByText(`(120 - 100) × ${rate} = ${money(20 * rate)}`, { exact: false })
+      await expect(formula).toBeVisible()
+      await expect(reading).toBeFocused()
+
+      await reading.evaluate((input: HTMLInputElement) => {
+        input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }))
+      })
+      await reading.press('End')
+      await reading.press('1')
+      await expect(page.getByText(`(1201 - 100) × ${rate} = ${money(1101 * rate)}`, {
+        exact: false,
+      })).toBeVisible()
+      await expect(reading).toBeFocused()
+
+      await reading.fill('')
+      await expect(page.getByText(`(0 - 100) × ${rate} = ${money(0)}`, {
+        exact: false,
+      })).toBeVisible()
+      await expect(reading).toBeFocused()
+    })
+  }
+
   test('dữ liệu mẫu cho ra đúng con số kỳ vọng', async ({ page }) => {
     // Nút "Dữ liệu mẫu" điền điện 13626 -> 13820, nước 276 -> 284, đơn giá mặc định
     await page.getByRole('button', { name: 'Dữ liệu mẫu' }).click()

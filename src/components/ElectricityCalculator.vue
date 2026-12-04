@@ -85,10 +85,10 @@
               step="1"
               min="0"
               @keydown="preventInvalidKeyInteger"
-              @input="sanitizeInputInteger"
+              @input="electricityNewModel = readIntegerInput($event)"
               @paste="onPasteInteger"
               @wheel.prevent
-              v-model="electricityNewModel"
+              :value="electricityNewModel"
               id="electricity-new"
               :class="[
                 'w-full px-3 py-2 max-sm:px-3 max-sm:py-2 max-xs:px-2 max-xs:py-1.5 rounded-md focus:outline-none transition-colors duration-200',
@@ -151,10 +151,10 @@
               step="1"
               min="0"
               @keydown="preventInvalidKeyInteger"
-              @input="sanitizeInputInteger"
+              @input="electricityOldModel = readIntegerInput($event)"
               @paste="onPasteInteger"
               @wheel.prevent
-              v-model="electricityOldModel"
+              :value="electricityOldModel"
               id="electricity-old"
               :class="[
                 'w-full px-3 py-2 max-sm:px-3 max-sm:py-2 max-xs:px-2 max-xs:py-1.5 rounded-md focus:outline-none transition-colors duration-200',
@@ -435,10 +435,12 @@ const preventInvalidKeyDecimal = (e: KeyboardEvent) => {
   }
 };
 
-const sanitizeInputInteger = (e: Event) => {
+// Use numeric input events even while a keyboard composition is active.
+const readIntegerInput = (e: Event): string => {
   const input = e.target as HTMLInputElement;
   const cleaned = input.value.replace(/[^\d]/g, "");
   if (input.value !== cleaned) input.value = cleaned;
+  return cleaned;
 };
 
 const sanitizeInputDecimal = (e: Event) => {

@@ -46,10 +46,10 @@
               step="1"
               min="0"
               @keydown="preventInvalidKeyInteger"
-              @input="sanitizeInputInteger"
+              @input="waterNewModel = readIntegerInput($event)"
               @paste="onPasteInteger"
               @wheel.prevent
-              v-model="waterNewModel"
+              :value="waterNewModel"
               id="water-new" 
               :class="[
                 'w-full px-3 py-2 rounded-md focus:outline-none transition-colors duration-200',
@@ -98,10 +98,10 @@
               step="1"
               min="0"
               @keydown="preventInvalidKeyInteger"
-              @input="sanitizeInputInteger"
+              @input="waterOldModel = readIntegerInput($event)"
               @paste="onPasteInteger"
               @wheel.prevent
-              v-model="waterOldModel"
+              :value="waterOldModel"
               id="water-old" 
               :class="[
                 'w-full px-3 py-2 rounded-md focus:outline-none transition-colors duration-200',
@@ -320,10 +320,12 @@ const preventInvalidKeyDecimal = (e: KeyboardEvent) => {
   if (invalid.includes(e.key)) e.preventDefault()
 }
 
-const sanitizeInputInteger = (e: Event) => {
+// Use numeric input events even while a keyboard composition is active.
+const readIntegerInput = (e: Event): string => {
   const input = e.target as HTMLInputElement
   const cleaned = input.value.replace(/[^\d]/g, '')
   if (input.value !== cleaned) input.value = cleaned
+  return cleaned
 }
 
 const sanitizeInputDecimal = (e: Event) => {
