@@ -82,7 +82,7 @@
               ]"
             >
               <div class="flex items-start mb-2">
-                <span class="w-20"
+                <span class="w-28 flex-shrink-0 whitespace-nowrap"
                   >{{ $t("calculator.detailModal.reading") }}:</span
                 >
                 <span class="font-medium">
@@ -93,7 +93,7 @@
                 </span>
               </div>
               <div class="flex items-start mb-2">
-                <span class="w-20"
+                <span class="w-28 flex-shrink-0 whitespace-nowrap"
                   >{{ $t("calculator.detailModal.amount") }}:</span
                 >
                 <span class="font-medium"
@@ -120,7 +120,7 @@
               ]"
             >
               <div class="flex items-start mb-2">
-                <span class="w-20"
+                <span class="w-28 flex-shrink-0 whitespace-nowrap"
                   >{{ $t("calculator.detailModal.reading") }}:</span
                 >
                 <span class="font-medium">
@@ -131,7 +131,7 @@
                 </span>
               </div>
               <div class="flex items-start mb-2">
-                <span class="w-20"
+                <span class="w-28 flex-shrink-0 whitespace-nowrap"
                   >{{ $t("calculator.detailModal.amount") }}:</span
                 >
                 <span class="font-medium"
@@ -144,9 +144,27 @@
 
           <!-- Phần tiền nhà: chỉ hiện khi công tắc "cộng tiền nhà" đang BẬT -->
           <div v-if="quarterlyRent && quarterlyRent > 0">
-            <div class="font-medium text-lg">
+            <div class="font-medium text-lg mb-2">
               + {{ $t("calculator.tabs.rent", "Tiền Nhà") }}:
-              <span class="font-bold">{{ formatCurrency(quarterlyRent || 0) }}</span>
+            </div>
+            <div
+              :class="[
+                'rounded-lg p-4',
+                themeStore.isPureDark
+                  ? 'bg-black border-none pd-shadow'
+                  : themeStore.isDarkMode
+                  ? 'bg-gray-900 border border-gray-600 shadow-[0_2px_4px_rgba(0,0,0,0.3)]'
+                  : 'bg-gray-50',
+              ]"
+            >
+              <div class="flex items-start">
+                <span class="w-28 flex-shrink-0 whitespace-nowrap"
+                  >{{ $t("calculator.detailModal.amount") }}:</span
+                >
+                <span class="font-medium">
+                  {{ formatCurrency(quarterlyRent) }}
+                </span>
+              </div>
             </div>
           </div>
 

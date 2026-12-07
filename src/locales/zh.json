@@ -63,7 +63,7 @@
       "toggle": "背景"
     },
     "detailModal": {
-      "title": "计算详情",
+      "title": "费用结算单",
       "reading": "读数",
       "amount": "金额",
       "new": "新",
@@ -87,6 +87,7 @@
       "unsupportedFile": "请选择图片文件",
       "fileTooLarge": "图片文件太大",
       "pleaseWait": "请稍候，我们正在处理您的图片",
+      "verify": "识别结果为 {value}，请与电表核对。",
       "manualEntry": "无法识别读数，请手动输入。"
     }
   },

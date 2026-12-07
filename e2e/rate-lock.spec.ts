@@ -27,12 +27,12 @@ test.describe('Khoá đơn giá điện & nước', () => {
       await btn.click()
       await expect(btn).toHaveAttribute('aria-checked', 'true')
       await expect(input).toBeDisabled()
+      // Standard dark mode keeps the locked field on a readable gray surface.
       await expect
-        .poll(() => input.evaluate((el) => Number(getComputedStyle(el).opacity)))
-        .toBe(0.5)
-      await expect
-        .poll(() => input.evaluate((el) => getComputedStyle(el).filter))
-        .toContain('grayscale')
+        .poll(() => input.evaluate((el) => getComputedStyle(el).backgroundColor))
+        .toBe('rgb(55, 65, 81)')
+      await expect(input).toHaveCSS('opacity', '1')
+      await expect(input).toHaveCSS('filter', 'none')
 
       // Đang khoá thì không gõ được
       await input.click({ force: true })
@@ -51,4 +51,24 @@ test.describe('Khoá đơn giá điện & nước', () => {
         .toBe('none')
     })
   }
+
+  test('Pure Dark: nút khóa điện và nước giữ nền đen cả khi mở lẫn khi khóa', async ({ page }) => {
+    await page.evaluate(() => {
+      window.localStorage.setItem('themeMode', 'pure-dark')
+      window.localStorage.setItem('isDarkMode', 'true')
+    })
+    await page.reload()
+
+    for (const testId of ['electricity-rate-lock', 'water-rate-lock']) {
+      const button = page.locator(`[data-testid="${testId}"]`)
+      await expect(button).toBeVisible()
+      await page.mouse.move(2, 2)
+      await expect(button).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+
+      await button.click()
+      await expect(button).toHaveAttribute('aria-checked', 'true')
+      await page.mouse.move(2, 2)
+      await expect(button).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+    }
+  })
 })

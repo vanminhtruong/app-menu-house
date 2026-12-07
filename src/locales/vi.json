@@ -63,7 +63,7 @@
       "toggle": "Nền"
     },
     "detailModal": {
-      "title": "Chi Tiết Cách Tính",
+      "title": "Bảng Kê Thanh Toán",
       "reading": "Số đo",
       "amount": "Thành tiền",
       "new": "Số mới",
@@ -87,6 +87,7 @@
       "unsupportedFile": "Vui lòng chọn file ảnh",
       "fileTooLarge": "Kích thước ảnh quá lớn",
       "pleaseWait": "Vui lòng đợi trong khi chúng tôi đang xử lý ảnh của bạn",
+      "verify": "Đọc được số {value}, hãy đối chiếu lại với công tơ.",
       "manualEntry": "Không thể nhận diện số đọc, vui lòng nhập thủ công."
     }
   },

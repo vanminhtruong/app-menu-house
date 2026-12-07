@@ -63,7 +63,7 @@
       "toggle": "Background"
     },
     "detailModal": {
-      "title": "Calculation Details",
+      "title": "Payment Statement",
       "reading": "Reading",
       "amount": "Amount",
       "new": "New",
@@ -87,6 +87,7 @@
       "unsupportedFile": "Please select an image file",
       "fileTooLarge": "Image file is too large",
       "pleaseWait": "Please wait while we process your image",
+      "verify": "Read {value}, please check it against the meter.",
       "manualEntry": "Unable to recognize reading, please enter manually."
     }
   },

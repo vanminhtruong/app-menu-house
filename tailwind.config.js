@@ -9,6 +9,9 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Montserrat', ...defaultTheme.fontFamily.sans],
+      },
       // Max-width responsive breakpoints and an extra small (xs) min-width
       screens: {
         // Max breakpoints (apply at and below)

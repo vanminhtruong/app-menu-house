@@ -64,7 +64,7 @@
             <label 
               :for="'water-new-image-upload'"
               :class="[
-                'absolute right-2 top-2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full cursor-pointer transition-all duration-200',
+                'reading-plus absolute flex items-center justify-center rounded-md cursor-pointer transition-all duration-200',
                 themeStore.isPureDark
                   ? 'bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white'
                   : themeStore.isDarkMode 
@@ -116,7 +116,7 @@
             <label 
               :for="'water-old-image-upload'"
               :class="[
-                'absolute right-2 top-2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full cursor-pointer transition-all duration-200',
+                'reading-plus absolute flex items-center justify-center rounded-md cursor-pointer transition-all duration-200',
                 themeStore.isPureDark
                   ? 'bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white'
                   : themeStore.isDarkMode 
@@ -163,9 +163,13 @@
               themeStore.isPureDark
                 ? 'bg-neutral-900 border-none text-white placeholder-neutral-500 focus:ring-2 focus:ring-neutral-700 pd-shadow-input'
                 : themeStore.isDarkMode
-                  ? 'bg-gray-900 border border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-gray-500 focus:border-gray-500 hover:border-gray-500 shadow-[0_2px_4px_rgba(0,0,0,0.3)]'
+                  ? isRateLocked
+                    ? 'bg-gray-700 border border-gray-600 text-gray-200 placeholder-gray-400 cursor-not-allowed shadow-[0_2px_4px_rgba(0,0,0,0.2)]'
+                    : 'bg-gray-900 border border-gray-600 text-white placeholder-gray-400 focus:ring-2 focus:ring-gray-500 focus:border-gray-500 hover:border-gray-500 shadow-[0_2px_4px_rgba(0,0,0,0.3)]'
                   : 'bg-white border border-gray-300 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 hover:border-gray-400 shadow-sm',
-              isRateLocked ? 'opacity-50 grayscale filter cursor-not-allowed' : '',
+              isRateLocked && (themeStore.isPureDark || !themeStore.isDarkMode)
+                ? 'opacity-50 grayscale filter cursor-not-allowed'
+                : '',
             ]"
             :placeholder="$t('calculator.water.ratePlaceholder')"
           />
@@ -177,14 +181,18 @@
             :aria-label="isRateLocked ? $t('calculator.rateUnlock', 'Mở khóa đơn giá') : $t('calculator.rateLock', 'Khóa đơn giá')"
             :title="isRateLocked ? $t('calculator.rateUnlock', 'Mở khóa đơn giá') : $t('calculator.rateLock', 'Khóa đơn giá')"
             :class="[
-              'flex-none w-10 max-xs:w-9 flex items-center justify-center rounded-md border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500',
-              isRateLocked
-                ? 'bg-yellow-500 border-yellow-500 text-white hover:bg-yellow-400 hover:border-yellow-400'
-                : themeStore.isPureDark
-                ? 'bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700 hover:text-white'
-                : themeStore.isDarkMode
-                ? 'bg-gray-700 border-gray-600 text-gray-300 hover:bg-gray-600 hover:text-white'
-                : 'bg-gray-100 border-gray-300 text-gray-500 hover:bg-indigo-100 hover:text-indigo-600',
+              'flex-none w-10 max-xs:w-9 flex items-center justify-center rounded-md border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500',
+              themeStore.isPureDark
+                ? isRateLocked
+                  ? 'bg-black border-neutral-800 text-white hover:bg-neutral-950 hover:border-neutral-700'
+                  : 'bg-black border-neutral-800 text-gray-400 hover:bg-neutral-950 hover:border-neutral-700 hover:text-white'
+                : isRateLocked
+                  ? themeStore.isDarkMode
+                    ? 'bg-gray-600 border-gray-500 text-gray-100 hover:bg-gray-900 hover:border-gray-800'
+                    : 'bg-indigo-100 border-indigo-300 text-indigo-700 hover:bg-indigo-200 hover:border-indigo-400'
+                  : themeStore.isDarkMode
+                    ? 'bg-gray-700 border-gray-600 text-gray-300 hover:bg-gray-900 hover:border-gray-800 hover:text-white'
+                    : 'bg-gray-100 border-gray-300 text-gray-500 hover:bg-indigo-100 hover:text-indigo-600',
             ]"
             @click="isRateLocked = !isRateLocked"
           >

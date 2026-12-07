@@ -58,7 +58,17 @@ export function useUtilityCalculator() {
 
     try {
       toastInfo.processing()
-      const result = await processImage(file)
+      const calculator =
+        type === 'electricity'
+          ? { old: electricity.electricityOld.value, new: electricity.electricityNew.value }
+          : { old: water.waterOld.value, new: water.waterNew.value }
+      const other = String((isOld ? calculator.new : calculator.old) ?? '')
+      const reading = await processImage(file, {
+        type,
+        isOld,
+        other: other.trim() ? Number(other) : undefined,
+      })
+      const result = reading?.value
 
       if (result) {
         if (type === 'electricity') {
@@ -66,7 +76,12 @@ export function useUtilityCalculator() {
         } else {
           water.setWaterValueFromOCR(result, isOld)
         }
-        toastSuccess.upload()
+        if (reading?.sure) {
+          toastSuccess.upload()
+        } else {
+          // Đã điền số nhưng độ tin cậy chưa cao: nhắc người dùng đối chiếu
+          showError(t('calculator.imageUpload.verify', { value: result }))
+        }
       } else {
         toastError.upload()
         promptManualEntry(type, isOld)

@@ -63,7 +63,7 @@
       "toggle": "배경"
     },
     "detailModal": {
-      "title": "계산 상세",
+      "title": "요금 정산서",
       "reading": "검침",
       "amount": "금액",
       "new": "새로운",
@@ -87,6 +87,7 @@
       "unsupportedFile": "이미지 파일을 선택하세요",
       "fileTooLarge": "이미지 파일이 너무 큽니다",
       "pleaseWait": "이미지를 처리하는 동안 잠시 기다려주세요",
+      "verify": "인식된 값: {value}. 계량기와 비교해 확인하세요.",
       "manualEntry": "검침을 인식할 수 없습니다. 수동으로 입력하세요."
     }
   },
