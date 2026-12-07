@@ -1,5 +1,6 @@
 import { useToast as useVueToastification } from 'vue-toastification'
 import i18n from '../i18n'
+import { useLanguageStore } from '../stores/language'
 import { watch } from 'vue'
 import { useToastTheme } from './useToastTheme'
 
@@ -45,6 +46,18 @@ interface ToastMessages {
 
 export function useToast() {
   const toast = useVueToastification()
+  const languageStore = useLanguageStore()
+
+  // Keep the global i18n composer aligned with the language selector.
+  // Toasts are created outside templates, so they must not rely on a local
+  // component composer or a locale captured before the language was changed.
+  const syncToastLocale = () => {
+    const selectedLanguage = languageStore.currentLanguage as 'vi' | 'en' | 'ko' | 'zh'
+    if (i18n.global.locale.value !== selectedLanguage) {
+      i18n.global.locale.value = selectedLanguage
+    }
+  }
+  syncToastLocale()
 
   // Initialize toast theme management
   const { forceUpdateTheme } = useToastTheme()
@@ -52,7 +65,7 @@ export function useToast() {
   // Resolve translations through the shared i18n instance, also outside component setup.
   const t = (key: string, fallback: string) => i18n.global.t(key, fallback)
 
-  // Rebuild predefined messages when the selected language changes.
+  // Rebuild predefined messages whenever the selected language changes.
   const createMessages = (): ToastMessages => ({
     success: {
       copy: t('toast.success.copy', 'Đã sao chép thành công!'),
@@ -83,6 +96,18 @@ export function useToast() {
     }
   })
   const messages = createMessages()
+  const refreshMessages = () => {
+    syncToastLocale()
+    const translated = createMessages()
+    for (const category of ['success', 'error', 'warning', 'info'] as const) {
+      Object.assign(messages[category], translated[category])
+    }
+  }
+
+  // The language store is the source used by the language selector. Watching
+  // it directly prevents a toast from retaining Vietnamese after switching to
+  // another language. Also refresh if another part of the app changes i18n.
+  watch(() => languageStore.currentLanguage, refreshMessages, { flush: 'sync' })
   watch(i18n.global.locale, () => {
     const translated = createMessages()
     for (const category of ['success', 'error', 'warning', 'info'] as const) {

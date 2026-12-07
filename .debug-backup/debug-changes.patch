@@ -1,0 +1,63 @@
+﻿diff --git a/src/components/DetailModal.vue b/src/components/DetailModal.vue
+index 9f559be..c5d7126 100644
+--- a/src/components/DetailModal.vue
++++ b/src/components/DetailModal.vue
+@@ -147,9 +147,9 @@
+           <!-- Phần tiền nhà -->
+           <div v-if="monthlyRent && monthlyRent > 0">
+             <div class="font-medium text-lg mb-2">
+-              + {{ $t("calculator.tabs.rent", "Tiền Nhà") }}:
++              + {{ $t("calculator.tabs.rent", "Tiền Nhà") }}: 7.200.000
+             </div>
+-            <div
++            <!-- <div
+               :class="[
+                 'rounded-lg p-4',
+                 themeStore.isPureDark
+@@ -176,14 +176,14 @@
+                   {{ formatCurrency(quarterlyRent || 0) }}</span
+                 >
+               </div>
+-            </div>
++            </div> -->
+           </div>
+ 
+           <!-- Tổng điện nước nhà -->
+           <div>
+             <div class="font-medium text-lg mb-2">
+               <span v-if="monthlyRent && monthlyRent > 0">
+-                {{ $t("calculator.detailModal.utilityAndRentTotal") }}:
++                <!-- {{ $t("calculator.detailModal.utilityAndRentTotal") }}: --> Tổng
+               </span>
+               <span v-else>
+                 {{ $t("calculator.detailModal.utilityTotal") }}:
+@@ -214,7 +214,7 @@
+           </div>
+ 
+           <!-- Phần tổng cộng -->
+-          <div>
++          <!-- <div>
+             <div class="font-medium text-lg mb-2">
+               {{ $t("calculator.detailModal.grandTotal") }}:
+             </div>
+@@ -244,7 +244,7 @@
+                 {{ $t("calculator.detailModal.note") }}
+               </div>
+             </div>
+-          </div>
++          </div> -->
+ 
+           <!-- Action buttons -->
+           <div class="flex gap-3 pt-2">
+diff --git a/src/views/UtilityCalculator.vue b/src/views/UtilityCalculator.vue
+index dbb4241..c1dd9ac 100644
+--- a/src/views/UtilityCalculator.vue
++++ b/src/views/UtilityCalculator.vue
+@@ -134,6 +134,7 @@
+                 'separator my-8 max-sm:my-6 max-xs:my-4 flex items-center',
+                 themeStore.isDarkMode ? 'text-gray-500' : 'text-gray-400',
+               ]"
++              style="color: red"
+             >
+               <div
+                 :class="[
